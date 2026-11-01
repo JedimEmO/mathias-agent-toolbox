@@ -53,6 +53,11 @@
       "name": "code-quality",
       "source": "code-quality",
       "description": "Audit the quality of a Rust codebase from measurements: complexity, coverage, CRAP, churn, change coupling, duplication and advisories, ranked so the agent reads the risky code first"
+    },
+    {
+      "name": "plan-audit",
+      "source": "plan-audit",
+      "description": "Have a plan audited by an agent on another harness or model before it is built: brief Codex, Claude or another CLI read-only to break the plan, and rule on what it finds"
     }
   ]
 }

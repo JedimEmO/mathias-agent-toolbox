@@ -1,0 +1,15 @@
+{
+  "name": "plan-audit",
+  "description": "Have a plan audited by an agent on another harness or model before it is built: brief Codex, Claude or another CLI read-only to break the plan, keep its thread across rounds, and rule on what it finds",
+  "author": {
+    "name": "JedimEmO"
+  },
+  "keywords": [
+    "planning",
+    "design-review",
+    "adversarial-review",
+    "codex",
+    "claude",
+    "multi-agent"
+  ]
+}

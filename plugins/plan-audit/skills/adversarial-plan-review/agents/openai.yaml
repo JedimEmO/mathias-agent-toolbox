@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adversarial Plan Review"
+  short_description: "Brief another model to break a plan, read-only, and rule on its findings before building."
+  default_prompt: "Use $adversarial-plan-review to have this plan audited before we build it."

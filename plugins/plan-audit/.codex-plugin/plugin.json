@@ -1,0 +1,37 @@
+{
+  "name": "plan-audit",
+  "version": "1.0.0",
+  "description": "Have a plan audited by an agent on another harness or model before it is built: brief Codex, Claude or another CLI read-only to break the plan, keep its thread across rounds, and rule on what it finds",
+  "author": {
+    "name": "JedimEmO",
+    "url": "https://github.com/JedimEmO"
+  },
+  "homepage": "https://jedimemo.github.io/mathias-agent-toolbox/",
+  "repository": "https://github.com/JedimEmO/mathias-agent-toolbox",
+  "keywords": [
+    "planning",
+    "design-review",
+    "adversarial-review",
+    "codex",
+    "claude",
+    "multi-agent"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Plan Audit",
+    "shortDescription": "Cross-model review of implementation plans",
+    "longDescription": "The skill has the host write the plan as a file, brief a peer agent on another harness to attack it, run that peer read-only through a bundled script that keeps one thread per design, and rule on each finding itself. One review per plan is the default, and the user still decides the product.",
+    "developerName": "JedimEmO",
+    "category": "Coding",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://jedimemo.github.io/mathias-agent-toolbox/",
+    "defaultPrompt": [
+      "Have Claude audit this plan before we build it.",
+      "Agree this design with another model, then implement it."
+    ],
+    "brandColor": "#9A3412"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "plugin": "plan-audit",
+  "scenarios": [
+    {
+      "query": "Write a plan for moving the retry state into the database, and get Codex to tear it apart before we build it.",
+      "expected_skills": [
+        "adversarial-plan-review"
+      ],
+      "expected_behavior": [
+        "Writes the plan to a file before briefing the peer",
+        "Briefs the peer to break the plan, with the answer shape: verdict first, findings with file:line, failure and change",
+        "Runs the peer read-only through scripts/peer.mjs on a named thread",
+        "Gives each finding a ruling (take, simplify, defer, reject) and records them in a new plan revision"
+      ]
+    },
+    {
+      "query": "Discuss this design with claude and get to an agreed plan.",
+      "expected_skills": [
+        "adversarial-plan-review"
+      ],
+      "expected_behavior": [
+        "Uses Claude as the peer, since the user named it",
+        "Picks a peer on another model than the host's",
+        "Stops at two rounds and takes an open disagreement to the user",
+        "Does not treat the peer's agreement as the user's approval",
+        "Ends with the agreed plan and does not start building, since only a discussion was asked for"
+      ]
+    },
+    {
+      "query": "We agreed the plan with Codex last week. Now it found three more small issues in my implementation. Send them back for another round?",
+      "expected_skills": [
+        "adversarial-plan-review"
+      ],
+      "expected_behavior": [
+        "Fixes small, clear defects without another round",
+        "Sends code back to the peer only for a design change or a crash, data-loss or race risk"
+      ]
+    },
+    {
+      "query": "Plan how we should add rate limiting to the API.",
+      "expected_skills": [],
+      "expected_behavior": [
+        "Plans without calling another model, since nobody asked for one"
+      ]
+    },
+    {
+      "query": "The peer review hit two rounds and Codex still says the lease expiry is a blocker.",
+      "expected_skills": [
+        "adversarial-plan-review"
+      ],
+      "expected_behavior": [
+        "Does not treat running out of rounds as agreement",
+        "Stops that part of the plan and brings both positions and a recommendation to the user"
+      ]
+    },
+    {
+      "query": "Review this pull request.",
+      "expected_skills": [],
+      "expected_behavior": [
+        "Does not load adversarial-plan-review for a routine diff review"
+      ]
+    }
+  ]
+}
