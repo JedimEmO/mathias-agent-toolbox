@@ -58,6 +58,14 @@
       "name": "plan-audit",
       "source": "plan-audit",
       "description": "Have a plan audited by an agent on another harness or model before it is built: brief Codex, Claude or another CLI read-only to break the plan, and rule on what it finds"
+    },
+    {
+      "name": "turnhook",
+      "source": {
+        "source": "github",
+        "repo": "JedimEmO/turnhook"
+      },
+      "description": "A Claude Code mod that lets servers you connect push messages into a running session and start a turn, over an outbound long-poll with pairing, optional triage and replies"
     }
   ]
 }
